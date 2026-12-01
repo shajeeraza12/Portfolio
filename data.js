@@ -127,8 +127,8 @@ window.PORTFOLIO = {
     { year: "2022", label: "ML internship",           place: "Joyn Digital" },
     { year: "2023", label: "BS completed, AI automation work", place: "PIEAS · Headstart" },
     { year: "2024", label: "Open Doors scholarship, MSc begins", place: "ITMO, St. Petersburg" },
-    { year: "2025", label: "Industrial AI Lab, NCCR backend", place: "ITMO" },
-    { year: "2026", label: "Thesis defended, MSc awarded", place: "ITMO, June" },
+    { year: "2025", label: "Industrial AI Lab, NCCR backend", place: "ITMO, St. Petersburg" },
+    { year: "2026", label: "Thesis defended, MSc awarded", place: "ITMO, St. Petersburg" },
     { year: "2026", label: "Forward Deployed Engineer", place: "FIPS, Rawat" }
   ],
 
