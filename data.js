@@ -35,7 +35,7 @@ window.PORTFOLIO = {
     avatar: "assets/face.jpg",           // small round avatar at the top
     photoFallback: "assets/avatar.jpg",  // used if headshot.jpg is missing
     cv: "assets/cv.pdf",
-    available: "MSc graduate, June 2026 · Open to AI engineering roles and PhD positions",
+    available: "Forward Deployed Engineer at FIPS · Open to AI engineering roles",
 
     location: "Islamabad, Pakistan",
     cvName: "Shajee_Raza_CV_AI_Engineer.pdf",   // filename visitors get when downloading
@@ -62,7 +62,11 @@ window.PORTFOLIO = {
       "June 2026.",
 
       "During the master's I also worked as a backend Python developer at ITMO's " +
-      "NCCR, where I built the shutdown handling for the lab's Spark pipelines."
+      "NCCR, where I built the shutdown handling for the lab's Spark pipelines.",
+
+      "Since September 2026 I have worked as a Forward Deployed Engineer at FIPS, a " +
+      "pharmaceutical regulatory consultancy in Rawat, where I built the app its team " +
+      "uses to assemble DRAP registration dossiers."
     ]
   },
 
@@ -73,8 +77,8 @@ window.PORTFOLIO = {
       lines: [
         ["Looking for", "AI and LLM engineering roles, especially agentic systems"],
         ["Builds with", "LangGraph, LangChain, PyTorch, FastAPI, Spark, ChromaDB, Docker"],
-        ["Has shipped", "A seven-agent LangGraph assistant, Spark shutdown tooling at ITMO NCCR, internal copilots at Headstart"],
-        ["Experience",  "3+ years across four roles, research and engineering"],
+        ["Has shipped", "A dossier automation app used by a regulatory team, a seven-agent LangGraph assistant, Spark shutdown tooling at ITMO NCCR"],
+        ["Experience",  "Four roles across research and engineering, now a Forward Deployed Engineer"],
         ["Based in",    "Islamabad, Pakistan"],
         ["Available",   "Immediately"]
       ],
@@ -100,7 +104,8 @@ window.PORTFOLIO = {
     bahria:    { name: "Bahria College Islamabad", short: "BC",   color: "#1b4f8a", logo: null },
     fazaia:    { name: "Fazaia Education System",  short: "FE",   color: "#3a6ea5", logo: null },
     headstart: { name: "Headstart School",         short: "HS",   color: "#c46a1c", logo: null },
-    joyn:      { name: "Joyn Digital",             short: "JD",   color: "#d04848", logo: null }
+    joyn:      { name: "Joyn Digital",             short: "JD",   color: "#d04848", logo: null },
+    fips: { name: "Fellow Institute of Pharmaceutical Services", short: "FI", color: "#2f6f4f", logo: null }
   },
 
   now: [
@@ -112,8 +117,7 @@ window.PORTFOLIO = {
       text: "Extending my multi-agent assistant so it can create new specialist agents " +
             "for multimodal question answering, instead of only routing to a fixed set." },
     { label: "Open to", status: "open",
-      text: "AI engineering roles on agentic systems, and PhD positions in LLM " +
-            "evaluation or agent reliability. I can start immediately." }
+      text: "AI engineering roles on agentic systems and applied AI. I have no notice period." }
   ],
 
   timeline: [
@@ -124,7 +128,8 @@ window.PORTFOLIO = {
     { year: "2023", label: "BS completed, AI automation work", place: "PIEAS · Headstart" },
     { year: "2024", label: "Open Doors scholarship, MSc begins", place: "ITMO, St. Petersburg" },
     { year: "2025", label: "Industrial AI Lab, NCCR backend", place: "ITMO" },
-    { year: "2026", label: "Thesis defended, MSc awarded", place: "ITMO, June" }
+    { year: "2026", label: "Thesis defended, MSc awarded", place: "ITMO, June" },
+    { year: "2026", label: "Forward Deployed Engineer", place: "FIPS, Rawat" }
   ],
 
   research: [
@@ -278,6 +283,19 @@ window.PORTFOLIO = {
 
   experience: [
     {
+      id: "fips", track: "engineering", institution: "fips",
+      role: "Forward Deployed Engineer", org: "Fellow Institute of Pharmaceutical Services (FIPS)",
+      period: "Sep 2026 – present", place: "Rawat, Pakistan", tag: "Forward deployed",
+      summary: "Embedded with a pharmaceutical regulatory consultancy: built and deployed its dossier automation, and works on DRAP filings and client proposals.",
+      points: [
+        "Built FADM, an internal web app that assembles DRAP product registration dossiers from a template dossier and the new product's Form 3. It cut the time per dossier from 30 to 45 minutes to 3 to 5 minutes, and the regulatory team uses it.",
+        "Cleaned a 4,754-file, 2.6 GB document bank of CoAs, pharmacopoeia monographs and uses files into a reviewed catalogue of 1,917 ingredients and 3,132 document slots.",
+        "Produced 500+ dossiers with it for more than a dozen pharmaceutical clients.",
+        "Prepare DRAP product enlistment filings and write financing proposals for client projects."
+      ],
+      links: []
+    },
+    {
       id: "itmo-research", track: "research", institution: "itmo",
       role: "Research Intern", org: "ITMO University, Industrial AI Lab",
       period: "Oct 2024 – Jun 2026", place: "St. Petersburg, Russia", tag: "Research",
@@ -337,6 +355,30 @@ window.PORTFOLIO = {
   ],
 
   projects: [
+    {
+      id: "fadm", track: "engineering", featured: true, visual: "scale",
+      tag: "FastAPI · React · TypeScript · SQLite · python-docx · PyMuPDF",
+      period: "Sep 2026 – present",
+      title: "FADM: Automated Regulatory Dossier Maker",
+      lede: "A web app for a pharmaceutical consultancy that turns a template dossier and a " +
+            "product profile into a complete DRAP registration dossier, with a report of " +
+            "everything it could not fill.",
+      points: [
+        "<strong>The problem:</strong> staff built each dossier by copying CoAs, raw material monographs, finished product monographs and pharmacology text out of a shared document bank into an old dossier, by hand.",
+        "<strong>Data cleaning:</strong> indexed 4,754 bank files (about 2.6 GB) by content hash, removed about 560 exact duplicates, and had staff review one chosen file per ingredient and section. The result is a catalogue of 1,917 ingredients and 3,132 slots, each converted once into a clean Word fragment (PDFs and scans rendered to page images, floating images made inline).",
+        "<strong>Generation engine:</strong> replaces the brand name and composition everywhere in the template, including text split across Word runs, adds or removes rows when the ingredient count changes, and inserts the right fragments at four markers. Ingredient families, synonyms and fallbacks cover gaps, and every substitute is reported.",
+        "<strong>Deterministic by design:</strong> no LLM touches the regulated content. Missing items become visible yellow placeholders and appear in an exit report for staff review.",
+        "<strong>Growing the bank:</strong> an OCR-assisted harvest mined 83 past dossiers for documents the bank lacked, with every piece approved by staff before it was added.",
+        "<strong>Result:</strong> a dossier that took staff 30 to 45 minutes now takes 3 to 5, with a report of any missing documents.",
+        "<strong>Deployment:</strong> a React and TypeScript wizard served by FastAPI on the office network, packaged with an offline installer, a firewall rule and a startup task for the Windows server. API tests pass 20 of 20, and every output is checked for Word compatibility."
+      ],
+      metrics: [
+        { value: "500+",    label: "dossiers produced" },
+        { value: "3-5 min", label: "per dossier, from 30-45" },
+        { value: "1,917",   label: "ingredients catalogued" }
+      ],
+      links: []
+    },
     {
       id: "multiagent", track: "both", featured: true, visual: "graph",
       tag: "LangGraph · LangChain · ChromaDB · FastAPI · Streamlit",
